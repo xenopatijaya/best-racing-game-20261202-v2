@@ -444,7 +444,9 @@ function paintFurniture(ctx, track, rng) {
     const p = pointAt(track, corner.at * track.length, ROAD_HALF_WIDTH + 100);
     ctx.save();
     ctx.translate(p.x, p.y);
-    ctx.rotate(p.heading);
+    // Keep board text readable from the camera: flip boards on
+    // leftward headings instead of showing them upside down.
+    ctx.rotate(Math.cos(p.heading) < 0 ? p.heading + Math.PI : p.heading);
     ctx.fillStyle = '#14181f';
     ctx.fillRect(-66, -16, 132, 32);
     ctx.strokeStyle = '#ffd23f';
